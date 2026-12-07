@@ -1,0 +1,37 @@
+# NEVER commit these: they hold people's voices, accounts and the encryption key
+data/
+*.key
+*.db
+*.ovbackup
+logs/
+
+# personal recordings and generated audio (your voice!)
+*.wav
+*.oga
+*.ogg
+*.opus
+*.m4a
+*.mp3
+*.mp4
+*.webm
+*.aac
+*.flac
+
+# downloaded models (big; anyone can download them again)
+models/
+
+# update zips, phrase packs, notebooks' outputs
+*.zip
+
+# Python / tools
+__pycache__/
+.venv/
+venv/
+.env
+*.pyc
+.vscode/
+
+
+# my own early experiments (personal, not needed by others)
+tests/try_*.py
+tools/xlit_test.py

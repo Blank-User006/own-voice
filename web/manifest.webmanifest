@@ -1,0 +1,12 @@
+{
+  "name": "Own Voice",
+  "short_name": "Own Voice",
+  "description": "Type, tap, and speak in your own voice.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FBF8F4",
+  "theme_color": "#FFB3C8",
+  "icons": [
+    { "src": "/icon.svg?v=3", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

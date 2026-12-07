@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FBF8F4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16151A" media="(prefers-color-scheme: dark)">
+  <title>Own Voice</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <p id="toast" role="status" aria-live="polite" class="toast hidden"></p>
+
+  <!-- top bar: logo on the left, drop-down menu on the right -->
+  <header id="topbar" class="topbar hidden">
+    <div class="brand"><img src="/icon.svg" alt="" width="36" height="36"><span>Own Voice</span></div>
+    <nav id="nav" class="menu" aria-label="Main">
+      <button id="menu-btn" class="menu-btn" aria-expanded="false" aria-controls="menu-list">
+        <span class="ico i-menu" aria-hidden="true"></span>
+        <span id="menu-label">Menu</span>
+        <span class="ico i-chev chev" aria-hidden="true"></span>
+      </button>
+      <div id="menu-list" class="menu-list hidden">
+        <button data-go="speak"><span class="ico-bubble b-peach"><span class="ico i-home"></span></span><span>Speak</span></button>
+        <button data-go="library"><span class="ico-bubble b-lilac"><span class="ico i-chat"></span></span><span>Phrases</span></button>
+        <button data-go="setup"><span class="ico-bubble b-mint"><span class="ico i-mic"></span></span><span>My voice</span></button>
+        <button data-go="account"><span class="ico-bubble b-sky"><span class="ico i-user"></span></span><span>Account</span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- LOGIN / SIGN UP -->
+    <section id="view-auth" class="view hidden">
+      <div class="hero">
+        <svg class="hero-art" viewBox="0 0 320 170" aria-hidden="true">
+          <circle cx="60" cy="40" r="46" fill="#FFFFFF" opacity=".35"/>
+          <circle cx="280" cy="140" r="60" fill="#FFFFFF" opacity=".3"/>
+          <rect x="92" y="34" width="136" height="88" rx="30" fill="#FFFFFF"/>
+          <path d="M120 118l-8 26 30-22z" fill="#FFFFFF"/>
+          <g fill="#F4A3B8">
+            <rect x="122" y="66" width="10" height="24" rx="5"/>
+            <rect x="140" y="54" width="10" height="48" rx="5" fill="#B9A5F5"/>
+            <rect x="158" y="46" width="10" height="64" rx="5" fill="#8FD3B0"/>
+            <rect x="176" y="58" width="10" height="40" rx="5" fill="#F7C873"/>
+            <rect x="194" y="70" width="10" height="16" rx="5" fill="#8EC1F2"/>
+          </g>
+          <path d="M262 30l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#FFFFFF"/>
+          <path d="M44 112l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#FFFFFF" opacity=".9"/>
+          <path d="M252 96c0-5 7-7 9-2 2-5 9-3 9 2 0 6-9 11-9 11s-9-5-9-11z" fill="#FFFFFF" opacity=".9"/>
+        </svg>
+        <h1 class="hero-title">Own Voice</h1>
+        <p class="hero-sub">Type it. Tap it. Hear it in your own voice.</p>
+      </div>
+      <form id="auth-form" class="card stack" autocomplete="on">
+        <h2 id="auth-title">Log in</h2>
+        <label><span class="lbl"><span class="ico i-mail"></span>Email</span>
+          <input id="auth-email" type="email" autocomplete="username" required maxlength="254"></label>
+        <label><span class="lbl"><span class="ico i-lock"></span>Password</span>
+          <input id="auth-password" type="password" autocomplete="current-password" required minlength="10" maxlength="128"></label>
+        <label id="invite-wrap" class="hidden"><span class="lbl"><span class="ico i-ticket"></span>Invite code (if you were given one)</span>
+          <input id="auth-invite" type="text" autocomplete="off" maxlength="100"></label>
+        <p id="pw-hint" class="hint hidden">At least 10 characters. A short sentence works well, like “mango tea at five”.</p>
+        <button class="big primary" type="submit" id="auth-submit">Log in</button>
+      </form>
+      <button class="link center" id="auth-switch">New here? Create an account</button>
+      <p class="trust"><span class="ico i-shield"></span>Your voice stays private to your account.</p>
+    </section>
+
+    <!-- SPEAK (home) -->
+    <section id="view-speak" class="view hidden">
+      <header class="hello">
+        <div class="avatar" id="avatar" aria-hidden="true">?</div>
+        <div class="hello-text">
+          <p class="hello-small">வணக்கம்,</p>
+          <h1 class="hello-name" id="greet-name">friend</h1>
+        </div>
+        <svg class="hello-art" viewBox="0 0 96 80" aria-hidden="true">
+          <circle cx="62" cy="38" r="30" fill="#FFFFFF" opacity=".45"/>
+          <rect x="30" y="20" width="56" height="38" rx="14" fill="#FFFFFF"/>
+          <path d="M44 56l-4 12 14-10z" fill="#FFFFFF"/>
+          <rect x="42" y="33" width="5" height="12" rx="2.5" fill="#F4A3B8"/>
+          <rect x="51" y="27" width="5" height="24" rx="2.5" fill="#B9A5F5"/>
+          <rect x="60" y="31" width="5" height="16" rx="2.5" fill="#8FD3B0"/>
+          <rect x="69" y="35" width="5" height="8" rx="2.5" fill="#F7C873"/>
+          <path d="M14 18l2.5 6.5L23 27l-6.5 2.5L14 36l-2.5-6.5L5 27l6.5-2.5z" fill="#FFFFFF"/>
+        </svg>
+      </header>
+      <p id="engine-note" class="note hidden"></p>
+
+      <div class="compose card" id="compose">
+        <label for="say" class="compose-label"><span class="ico i-pencil"></span>What would you like to say?</label>
+        <textarea id="say" rows="3" maxlength="600" placeholder="இங்கே டைப் பண்ணுங்க…"></textarea>
+        <div id="wave" class="wave" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div id="progress-box" class="progress hidden">
+          <span class="ico i-sparkle spin-soft" aria-hidden="true"></span>
+          <span id="progress" role="status" aria-live="polite"></span>
+          <button class="small" id="cancel-btn">Cancel</button>
+        </div>
+        <div class="compose-actions">
+          <button class="round-btn ic i-x" id="clear-btn" aria-label="Clear"></button>
+          <button class="speak-btn primary ic i-speaker" id="speak-btn">Speak</button>
+          <button class="round-btn ic i-refresh" id="again-btn" aria-label="Play again" disabled></button>
+        </div>
+        <div id="convert-box" class="convert hidden">
+          <div class="convert-head">
+            <span class="ico-bubble b-lilac"><span class="ico i-langs"></span></span>
+            <div><h3 id="convert-title">Check the Tamil</h3><p class="hint">Tap a word to change it.</p></div>
+            <div class="lang-switch" role="group" aria-label="Language">
+              <button data-lang="ta" class="active">தமிழ்</button><button data-lang="hi">हिन्दी</button>
+            </div>
+          </div>
+          <div id="convert-words" class="convert-words" aria-live="polite"></div>
+          <div class="convert-legend">
+            <span><i class="k-ok"></i>sure</span><span><i class="k-guess"></i>a guess, please check</span><span><i class="k-miss"></i>please type it</span>
+          </div>
+          <div id="word-picker" class="word-picker hidden">
+            <p class="hint" id="picker-title"></p>
+            <div class="opts" id="picker-opts"></div>
+            <div class="row">
+              <input id="picker-input" type="text" maxlength="40" placeholder="Or type it here">
+              <button class="ic i-check" id="picker-use">Use</button>
+            </div>
+          </div>
+          <div class="convert-actions">
+            <button class="big ic i-pencil" id="convert-back">Edit text</button>
+            <button class="big primary ic i-speaker" id="convert-speak">Speak this</button>
+          </div>
+        </div>
+        <button class="big soft ic i-star hidden" id="save-phrase-btn">Save as quick phrase</button>
+      </div>
+
+      <details class="card fold" id="fold-recent">
+        <summary><div class="step-title"><span class="ico-bubble b-sky"><span class="ico i-clock"></span></span><h2>Recent sentences</h2></div>
+          <span class="fold-status" id="recent-status"></span><span class="ico i-chev fold-chev"></span></summary>
+        <div class="fold-body stack">
+          <p class="hint">Sentences you said before play again instantly. Typing one of them again is instant too.</p>
+          <ul id="recent-list" class="recent-list"></ul>
+          <div class="recent-foot">
+            <label class="choice"><input type="checkbox" id="recent-on"> Keep my recent sentences (last 30, locked to this account)</label>
+            <button class="small danger ic i-trash" id="recent-clear">Clear all</button>
+          </div>
+        </div>
+      </details>
+
+      <details class="card fold" id="fold-phrases">
+        <summary><div class="step-title"><span class="ico-bubble b-lilac"><span class="ico i-chat"></span></span><h2>Quick phrases</h2></div>
+          <span class="fold-status" id="phrases-status"></span><span class="ico i-chev fold-chev"></span></summary>
+        <div class="fold-body">
+          <p class="hint legend-line"><span class="mini-badge"><span class="ico i-speaker"></span></span> ready in your voice, plays instantly</p>
+          <div id="group-chips" class="group-chips" role="group" aria-label="Phrase groups"></div>
+          <div id="phrase-grid" class="phrases"></div>
+          <details class="edit-phrases">
+            <summary><span class="ico i-pencil"></span>Edit quick phrases</summary>
+            <div class="row">
+              <input id="new-phrase" type="text" maxlength="200" placeholder="New phrase">
+              <button class="big ic i-plus" id="add-phrase">Add</button>
+            </div>
+            <ul id="phrase-edit" class="clips"></ul>
+          </details>
+        </div>
+      </details>
+
+      <button id="help-btn" class="help-btn ic i-help" aria-label="I need help">Help</button>
+    </section>
+
+    <!-- PHRASE LIBRARY -->
+    <section id="view-library" class="view hidden">
+      <header class="page-head">
+        <span class="ico-bubble big-bubble b-lilac"><span class="ico i-chat"></span></span>
+        <div><h1>Phrases</h1>
+        <p class="hint">Add ready-made phrases in your voice and pick the best version of each.</p></div>
+      </header>
+      <details class="card fold tint-butter" id="fold-import">
+        <summary><div class="step-title"><span class="ico-bubble"><span class="ico i-box"></span></span><div><small>Step 1</small><h2>Add a phrase pack</h2></div></div>
+          <span class="fold-status" id="import-status"></span><span class="ico i-chev fold-chev"></span></summary>
+        <div class="fold-body stack">
+          <p class="hint">Choose a <strong>phrase pack</strong> zip file. You can add more than one.</p>
+          <label class="big filepick ic i-upload">Choose zip file
+            <input id="library-input" type="file" accept=".zip,application/zip"></label>
+          <p id="library-status" class="hint" aria-live="polite"></p>
+        </div>
+      </details>
+      <details class="card fold tint-pink" id="fold-review">
+        <summary><div class="step-title"><span class="ico-bubble"><span class="ico i-headphones"></span></span><div><small>Step 2</small><h2>Listen and pick</h2></div></div>
+          <span class="fold-status" id="review-status"></span><span class="ico i-chev fold-chev"></span></summary>
+        <div class="fold-body stack">
+          <p class="hint">Play each version. Tap <strong>Keep</strong> on the best one and the others are removed. Tap <strong>✕</strong> to throw a bad one away.</p>
+          <div id="pending-list" class="stack"></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- VOICE SETUP -->
+    <section id="view-setup" class="view hidden">
+      <header class="page-head">
+        <span class="ico-bubble big-bubble b-mint"><span class="ico i-mic"></span></span>
+        <div><h1>My voice</h1>
+        <p class="hint">Three steps to teach the app this voice.</p></div>
+      </header>
+
+      <details class="card fold tint-peach" id="step-consent">
+        <summary><div class="step-title"><span class="ico-bubble"><span class="ico i-user"></span></span><div><small>Step 1</small><h2>Whose voice is this?</h2></div></div>
+          <span class="fold-status" id="consent-status"></span><span class="ico i-chev fold-chev"></span></summary>
+        <div class="fold-body stack">
+          <label><span class="lbl"><span class="ico i-tag"></span>Their name</span> <input id="speaker-name" type="text" maxlength="80"></label>
+          <fieldset>
+            <legend>I am…</legend>
+            <label class="choice"><input type="radio" name="relation" value="self"> this person</label>
+            <label class="choice"><input type="radio" name="relation" value="family_with_permission"> family or a carer, and they gave permission</label>
+            <label class="choice"><input type="radio" name="relation" value="guardian"> their legal guardian</label>
+          </fieldset>
+          <label class="choice"><input type="checkbox" id="agree"> I confirm this voice will only be used to speak for this person, from this account.</label>
+          <button class="big ic i-check" id="save-consent">Save</button>
+          <p class="hint" id="consent-done"></p>
+        </div>
+      </details>
+
+      <details class="card fold tint-lilac" id="step-clips">
+        <summary><div class="step-title"><span class="ico-bubble"><span class="ico i-film"></span></span><div><small>Step 2</small><h2>Add old recordings</h2></div></div>
+          <span class="fold-status" id="clips-status"></span><span class="ico i-chev fold-chev"></span></summary>
+        <div class="fold-body stack">
+          <p class="hint">Videos, WhatsApp voice notes, call recordings: anything where <strong>mostly this person</strong> is talking. 3 to 10 minutes in total is great. Clear audio beats long audio.</p>
+          <label class="big filepick ic i-upload">Choose videos or audio
+            <input id="file-input" type="file" accept="audio/*,video/*" multiple></label>
+          <p id="upload-status" class="hint" aria-live="polite"></p>
+          <ul id="clip-list" class="clips clip-cards"></ul>
+        </div>
+      </details>
+
+      <details class="card fold tint-mint" id="step-build">
+        <summary><div class="step-title"><span class="ico-bubble"><span class="ico i-sparkle"></span></span><div><small>Step 3</small><h2>Make the voice</h2></div></div>
+          <span class="fold-status" id="build-status"></span><span class="ico i-chev fold-chev"></span></summary>
+        <div class="fold-body stack">
+          <p class="hint"><strong>Needed for new sentences:</strong> pick one clean clip that is 3 to 15 seconds long, tap “Add words”, and type exactly what is said in it, in Tamil letters.</p>
+          <button class="big primary ic i-sparkle" id="build-voice">Make my voice</button>
+          <p id="voice-status" class="status-line"></p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ACCOUNT -->
+    <section id="view-account" class="view hidden">
+      <header class="page-head">
+        <span class="ico-bubble big-bubble b-sky"><span class="ico i-user"></span></span>
+        <div><h1>Account</h1></div>
+      </header>
+      <div class="card stack tint-sky">
+        <p class="who"><span class="ico-bubble"><span class="ico i-mail"></span></span><span>Logged in as<br><strong id="acct-email"></strong></span></p>
+        <label class="choice switch-row"><input type="checkbox" id="big-text"> <span><strong>Bigger text</strong><br><span class="hint">Larger letters and buttons on this device.</span></span></label>
+        <button class="big ic i-logout" id="logout-btn">Log out</button>
+        <button class="big ic i-devices" id="logout-all-btn">Log out on all devices</button>
+      </div>
+      <details class="card fold">
+        <summary><div class="step-title"><span class="ico-bubble b-butter"><span class="ico i-clock"></span></span><h2>Recent activity</h2></div><span class="ico i-chev fold-chev"></span></summary>
+        <div class="fold-body stack">
+          <p class="hint">If you see a login you don't recognise, tap “Log out on all devices”.</p>
+          <ul id="activity" class="clips activity"></ul>
+        </div>
+      </details>
+      <details class="card fold tint-mint" id="fold-backup">
+        <summary><div class="step-title"><span class="ico-bubble"><span class="ico i-shield"></span></span><div><small>Keep it safe</small><h2>Backup</h2></div></div><span class="ico i-chev fold-chev"></span></summary>
+        <div class="fold-body stack">
+          <p class="hint">One locked file with the voice, recordings, quick phrases, recent sentences and word corrections. Keep it on a pen drive or in your Google Drive. Without its password, nobody can open it.</p>
+          <h3>Make a backup</h3>
+          <label><span class="lbl"><span class="ico i-lock"></span>Your login password</span>
+            <input id="backup-login-pw" type="password" autocomplete="current-password" maxlength="128"></label>
+          <label><span class="lbl"><span class="ico i-shield"></span>A password for the backup file</span>
+            <input id="backup-pw" type="password" autocomplete="new-password" maxlength="128"></label>
+          <p class="hint">At least 10 characters. Write it down somewhere safe. If it's lost, the backup can't be opened, not even by us.</p>
+          <button class="big primary ic i-download" id="backup-btn">Download backup</button>
+
+          <h3 class="sep">Restore from a backup</h3>
+          <p class="hint">This <strong>replaces</strong> the voice, phrases and recent sentences in this account with the ones in the backup.</p>
+          <label class="big filepick ic i-upload"><span id="restore-file-name">Choose backup file</span>
+            <input id="restore-file" type="file" accept=".ovbackup"></label>
+          <label><span class="lbl"><span class="ico i-shield"></span>The backup file's password</span>
+            <input id="restore-pw" type="password" autocomplete="off" maxlength="128"></label>
+          <label><span class="lbl"><span class="ico i-lock"></span>Your login password</span>
+            <input id="restore-login-pw" type="password" autocomplete="current-password" maxlength="128"></label>
+          <button class="big ic i-refresh" id="restore-btn">Restore</button>
+          <p id="backup-status" class="hint" aria-live="polite"></p>
+        </div>
+      </details>
+      <details class="card fold danger-zone">
+        <summary><div class="step-title"><span class="ico-bubble b-pink"><span class="ico i-trash"></span></span><h2>Delete</h2></div><span class="ico i-chev fold-chev"></span></summary>
+        <div class="fold-body stack">
+          <button class="big danger ic i-langs" id="forget-words-btn">Forget my word corrections</button>
+          <button class="big danger ic i-trash" id="delete-voice-btn">Delete the voice and all recordings</button>
+          <label><span class="lbl"><span class="ico i-lock"></span>Password to delete the whole account</span> <input id="delete-pw" type="password" autocomplete="current-password"></label>
+          <button class="big danger ic i-trash" id="delete-account-btn">Delete my account forever</button>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <!-- shown full-screen when "Help" is tapped, so people nearby see it too -->
+  <div id="help-overlay" class="help-overlay hidden" role="alertdialog" aria-labelledby="help-text">
+    <div class="help-ring"><span class="ico i-help"></span></div>
+    <p id="help-text" class="help-text"></p>
+    <p class="help-sub">I need help</p>
+    <button class="big" id="help-stop">Stop</button>
+  </div>
+</body>
+</html>

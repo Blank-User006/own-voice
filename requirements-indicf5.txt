@@ -1,0 +1,11 @@
+# The real voice (OWNVOICE_ENGINE=indicf5). Big download (about 2 GB, plus a 1.4 GB model on first use).
+# Install with:  python -m pip install -r requirements-indicf5.txt
+-r requirements.txt
+https://github.com/ai4bharat/IndicF5/archive/refs/heads/main.zip
+transformers==4.49.0
+pyarrow<18
+datasets<4
+soundfile
+# Tanglish converter (small ONNX model, CPU only)
+onnxruntime
+tokenizers
